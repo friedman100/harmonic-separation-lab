@@ -1,0 +1,1 @@
+{"name":"progression-singing-lab","private":true,"type":"module","scripts":{"build":"vite build && node publish-build.mjs","test":"node tests/model.test.js && node tests/ui.test.js"},"devDependencies":{"vite":"^7.1.0","happy-dom":"^21.0.3"}}
