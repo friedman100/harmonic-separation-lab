@@ -1,5 +1,6 @@
 import '../../ear-training-app/src/progression-parallel.css';
 import {createInlineBassVoice} from './voice.js';
+import {createMobileKeyboardDock} from './mobile-keyboard.js';
 import {PROGRESSION_GUIDED_KEY,PROGRESSION_MODE_KEY,PROGRESSION_GOAL,loadGuidedProgression,loadProgressionMode} from '../../ear-training-app/src/progression-course.js';
 import {PROGRESSION_KEY} from '../../ear-training-app/src/progression.js';
 import {loadParallelProgression,newParallelRound,nextParallelRound,submitParallel,editParallel,parallelAnswerPlan} from '../../ear-training-app/src/parallel-progression.js';
@@ -12,6 +13,7 @@ export function createProgressionScreen({app,storage,navigation,bindNavigation})
  let freeState=loadParallelProgression(storage,PROGRESSION_KEY),guided=loadGuidedProgression(storage),mode=loadProgressionMode(storage);
  let state=mode==='guided'?guided.practice:freeState,round=state.current,visible=false,preview=null,request=0,busy=false,playing=false,beat=-1,notice='',lastInserted=null;
  const voice=createInlineBassVoice({getRound:()=>round,isVisible:()=>visible,onMatched:()=>{save();paint();},onSelect:i=>select(i)});
+ const keyboardDock=createMobileKeyboardDock({getActive:()=>round?.active??0,isReady:()=>!!round&&!round.completed&&voice.ready(round.active)});
  const $=id=>document.getElementById('progression-'+id),qualities=[['major','מז׳ור','Major'],['minor','מינור','Minor']];
  const names=()=>progressionRootNames(round.q),courseComplete=()=>mode==='guided'&&guided.completed===PROGRESSION_GOAL;
  function save(){if(mode==='guided')guided.practice=state;else freeState=state;try{storage.setItem(PROGRESSION_MODE_KEY,mode);storage.setItem(mode==='guided'?PROGRESSION_GUIDED_KEY:PROGRESSION_KEY,JSON.stringify(mode==='guided'?guided:state));}catch{notice='לא ניתן לשמור בדפדפן הזה. אפשר להמשיך לתרגל.';}}
@@ -29,7 +31,7 @@ export function createProgressionScreen({app,storage,navigation,bindNavigation})
 <section class="panel keyboard-panel" aria-labelledby="progression-keyboard-title"><div class="section-heading"><div><h2 id="progression-keyboard-title">מחפשים במקלדת</h2><p id="progression-preview-label" role="status">נגנו צליל ולחצו על המשבצת הפעילה כדי להכניס או להחליף אותו.</p></div><span id="progression-active-label" class="active-badge"></span></div>${renderBassKeyboard(preview,'data-progression-key').replace(/(<button data-progression-key="(\d+)"[^>]*>)([\s\S]*?)(<\/button>)/g,(_,open,midi,inside,close)=>`${open}${inside}<kbd class="bass-computer-key" dir="ltr">${computerKeyLabel(Number(midi)+24)}</kbd>${close}`)}<p class="bass-computer-help">נגנו במקשי המחשב לפי הסימון על הקלידים, גם בפריסה עברית. חצים: בחירת אקורד · Enter: הכנסת בס חדש או השמעת הבס שבמשבצת · Backspace: מחיקה וחזרה אחורה, גם בהחזקה.</p></section>
 <section class="check-dock" aria-label="בדיקה תוך כדי התרגול"><div class="dock-context"><strong id="progression-check-active-label"></strong><p id="progression-feedback" role="status">אפשר לבדוק גם בס או צבע בלבד.</p></div><div class="dock-actions"><button id="progression-dock-original" aria-label="השמע את כל המהלך המקורי">▶︎ המהלך המקורי</button><button id="progression-check-active" class="primary"></button><button id="progression-check">בדוק הכול</button><button id="progression-mine" disabled>▶︎ המהלך שלי</button></div></section><div class="bottom-actions"><button id="progression-new" class="quiet"></button><span>ניסוי בלבד · ההתקדמות באפליקציה אינה משתנה.</span></div>
 <section id="progression-completed-solution" class="progression-success" hidden></section><section class="stats bass-stats" aria-label="ההצלחה שלכם בתרגיל"><div><strong id="progression-stat-completed"></strong><span>מהלכים שהוצאתם במלואם</span></div><div><strong id="progression-stat-bass"></strong><span>כל הבאסים נכונים בבדיקה הראשונה שלהם</span></div><div><strong id="progression-stat-quality"></strong><span>כל הצבעים נכונים בבדיקה הראשונה שלהם</span></div></section></main><p class="piano-credit">פסנתר: Salamander Grand Piano V3 · Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><dialog id="progression-success-dialog" class="progression-success-dialog" aria-labelledby="progression-popup-title"><button id="progression-popup-close" class="pp-popup-close" aria-label="סגירה">×</button><span class="progression-success-icon" aria-hidden="true">✓</span><h2 id="progression-popup-title">כל הכבוד - זיהית הכל נכון</h2><div id="progression-popup-solution"></div><p id="progression-popup-description"></p><button id="progression-popup-next" class="next"></button><button id="progression-popup-listen" class="bass-secondary">▶ האזן שוב למהלך</button><p id="progression-popup-audio-status" role="status" aria-live="polite"></p></dialog>`;
- bindNavigation();bind();voice.mount();paint();
+ bindNavigation();bind();voice.mount();keyboardDock.mount();paint();
  preparePiano([...keyboardNotes(),...bassChords(round.q).flatMap(c=>c.notes)]).catch(()=>{});
  }
  function paint(){
@@ -57,7 +59,7 @@ export function createProgressionScreen({app,storage,navigation,bindNavigation})
  $('stat-completed').textContent=String(state.stats.completed);$('stat-bass').textContent=String(state.stats.bassFirst);$('stat-quality').textContent=String(state.stats.qualityFirst);
  if(mode==='guided'){$('course-count').textContent=`פתרתם ${guided.completed} מתוך ${PROGRESSION_GOAL} מהלכים`;$('course-fill').style.width=`${guided.completed/PROGRESSION_GOAL*100}%`;$('course-fill').parentElement.setAttribute('aria-valuenow',String(guided.completed));$('course-success').hidden=!courseComplete();}
  const solution=$('completed-solution');solution.hidden=!round.completed;if(round.completed&&!solution.innerHTML)solution.innerHTML=degreeSummary();
- paintPopup();
+ paintPopup();keyboardDock.update();
  }
  function paintPopup(){if(!$('success-dialog')?.open)return;$('popup-listen').textContent=busy?'■ עצור השמעה':'▶ האזן שוב למהלך';$('popup-listen').setAttribute('aria-pressed',String(busy));$('popup-audio-status').textContent=notice||(busy?playing?`מנגן את המהלך${beat>=0?` · אקורד ${beat+1} מתוך 4`:''}`:'מכין את ההשמעה…':'');}
  function cancel(){request++;voice.playback(false);stop({fadeMs:20});busy=false;playing=false;beat=-1;}
@@ -104,5 +106,5 @@ export function createProgressionScreen({app,storage,navigation,bindNavigation})
  else if(['Backspace','Delete'].includes(e.key)&&(entryTarget||e.target.closest?.('.parallel-progression'))){e.preventDefault();if(round.completed)return;cancel();preview=null;lastInserted=null;if(e.key==='Backspace'&&round.answer[round.active]===null)select(Math.max(0,round.active-1));else{state=editParallel(state,round.active,'bass',null);round=state.current;save();paint();}focusEntry();}
  }
 
- return {show(){visible=true;pressedKeys.clear();document.addEventListener('keyup',keyup);window.addEventListener('blur',blur);document.removeEventListener('keydown',keydown);document.addEventListener('keydown',keydown);render();},hide(){visible=false;pressedKeys.clear();document.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);document.removeEventListener('keydown',keydown);cancel();voice.stop();$('success-dialog')?.close();}};
+ return {show(){visible=true;pressedKeys.clear();document.addEventListener('keyup',keyup);window.addEventListener('blur',blur);document.removeEventListener('keydown',keydown);document.addEventListener('keydown',keydown);render();},hide(){visible=false;pressedKeys.clear();document.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);document.removeEventListener('keydown',keydown);cancel();voice.stop();keyboardDock.destroy();$('success-dialog')?.close();}};
 }
