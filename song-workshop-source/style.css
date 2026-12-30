@@ -50,3 +50,6 @@
 .song-workshop .loop-axis #song-seek::-moz-range-track{height:6px;border:0;background:transparent}
 .song-workshop .loop-axis #song-seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#234f40;cursor:pointer}
 .song-workshop .mobile-keyboard-dock .dock-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.song-workshop .song-player-top{justify-content:flex-end}
+.song-workshop .loop-mark-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px;direction:ltr}
+.song-workshop .loop-mark-buttons button{font-size:13px;padding:10px 5px;min-height:44px;white-space:nowrap}
