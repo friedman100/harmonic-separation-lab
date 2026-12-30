@@ -40,3 +40,14 @@ test('YouTube is the only playback control; A then B mark the current positions 
  w.instances[0].pauseVideo();w.instances[0].time=10;for(const f of w.intervals)f();click(w,'#song-mark-end');assert.equal(d.querySelector('#song-loop-error').hidden,false);assert.equal(Number(d.querySelector('#song-loop-b').getAttribute('aria-valuenow')),33);assert.equal(w.plays,1);
  w.instances[0].options.events.onError({data:101});assert.equal(d.querySelector('#song-youtube-fallback').hidden,false);w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
+
+for(const mobile of [false,true])test(`clicking card surfaces selects that card without inserting a note or duplicating nested actions, ${mobile?'phone':'desktop'}`,async()=>{
+ const w=setup(mobile),d=w.document;await flush();const card=i=>d.querySelector(`[data-progression-card="${i}"]`);
+ card(1).click();assert.equal(card(1).classList.contains('active'),true);assert.equal(card(1).querySelector('[data-select]').getAttribute('aria-pressed'),'true');assert.match(d.querySelector('#active-label').textContent,/2/);
+ card(0).querySelector('.bass-row label').click();assert.equal(card(0).classList.contains('active'),true);
+ click(w,'[data-workshop-key="40"]');await flush();card(0).click();click(w,'[data-progression-slot="0"]');assert.match(d.querySelector('[data-progression-slot="0"]').textContent,/מי/);
+ const count=w.notes.length;click(w,'[data-quality="0:minor"]');await flush();assert.equal(w.notes.length-count,4);
+ click(w,'[data-check="1"]');assert.equal(card(1).classList.contains('active'),true);assert.match(d.querySelector('[data-progression-slot="1"]').textContent,/בחרו/);
+ click(w,'[data-workshop-key="38"]');await flush();card(0).click();click(w,'[data-progression-slot="0"]');assert.match(d.querySelector('[data-progression-slot="0"]').textContent,/מי/);assert.match(d.querySelector('[data-progression-slot="1"]').textContent,/בחרו/);
+ assert.equal(w.plays,0);w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
+});

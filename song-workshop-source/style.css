@@ -53,3 +53,6 @@
 .song-workshop .song-player-top{justify-content:flex-end}
 .song-workshop .loop-mark-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px;direction:ltr}
 .song-workshop .loop-mark-buttons button{font-size:13px;padding:10px 5px;min-height:44px;white-space:nowrap}
+.song-workshop .chord-card{cursor:pointer}
+.song-workshop .chord-card:hover:not(.active){border-color:#a4bb8c;background:#fcfdf9}
+.song-workshop .card-select{display:block;width:100%;min-height:44px;text-align:right}
