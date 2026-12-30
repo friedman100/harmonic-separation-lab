@@ -25,10 +25,10 @@ export function createYouTubeMedia({window,document,loadAPI=()=>loadYouTube(wind
  // Clear only our own rate hint; retain unrelated playback or embedding errors.
  if(!error||error===rateNotice){status(message);rateNotice=message;}
  }
- function fail(message){ready=false;paused=true;clearInterval(timer);clearTimeout(readyTimer);status(message);emit('pause');rates();}
+ function fail(message){const fallback=document.getElementById('song-youtube-fallback');if(fallback)fallback.hidden=false;ready=false;paused=true;clearInterval(timer);clearTimeout(readyTimer);status(message);emit('pause');rates();}
  function destroy(){generation++;active=false;ready=false;paused=true;clearInterval(timer);clearTimeout(readyTimer);player?.destroy();player=null;length=0;rate=1;ratesChecked=false;rateNotice='';}
  async function mount(id){
- destroy();active=true;videoId=id;const request=generation;status('טוען את נגן YouTube…');rates();
+ destroy();const fallback=document.getElementById('song-youtube-fallback');if(fallback)fallback.hidden=true;active=true;videoId=id;const request=generation;status('טוען את נגן YouTube…');rates();
  try{
  if(window.location.protocol==='file:')throw Error(youtubeError(153));
  const YT=await loadAPI();if(!active||request!==generation)return;

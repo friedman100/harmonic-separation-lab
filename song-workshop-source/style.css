@@ -33,3 +33,20 @@
 .loop-handle strong{font-size:16px;color:#234f40}.loop-handle span{font-variant-numeric:tabular-nums}
 .loop-a{top:0}.loop-b{bottom:0}.loop-handle::after{content:"";position:absolute;left:50%;width:2px;height:11px;background:#789a5e;pointer-events:none}.loop-a::after{top:100%}.loop-b::after{bottom:100%}
 .song-workshop .song-loop .loop-precision{grid-column:1/-1;font-size:12px}.loop-precision summary{cursor:pointer}.song-workshop .loop-precision label{display:inline-flex;width:48%;flex-direction:column;padding:6px}.song-workshop .song-loop-toggle{grid-column:1/-1}
+/* A compact player: one primary play/pause, speed and direct A/B selection. */
+.song-workshop .song-player-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:10px}
+.song-workshop .song-player-top #song-play{flex:1;min-width:0;background:#234f40;color:white;font-weight:700}
+.song-workshop .song-player-top label{flex-basis:auto;flex-shrink:0;font-size:12px;gap:5px}
+.song-workshop .song-player-top select{padding:8px 5px}
+.song-workshop #song-youtube-status:empty{display:none}
+.song-workshop #song-youtube-status{font-size:12px;margin:8px 0}
+.song-workshop .song-loop.simple-loop{display:block;border:0;padding:0;margin:10px 0 0}
+.song-workshop .simple-loop .song-loop-toggle{display:flex;justify-content:center;flex-wrap:wrap;flex-direction:row;padding:0;gap:5px}
+.song-workshop .loop-b{top:0;bottom:auto}.song-workshop .loop-b::after{top:100%;bottom:auto}
+.song-workshop .close-points .loop-b{top:auto;bottom:0}.song-workshop .close-points .loop-b::after{top:auto;bottom:100%}
+.song-workshop .loop-axis #song-seek{appearance:none;-webkit-appearance:none;border:0;outline-offset:4px}
+.song-workshop .loop-axis #song-seek::-webkit-slider-runnable-track{height:6px;border:0;background:transparent}
+.song-workshop .loop-axis #song-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:0;border-radius:50%;background:#234f40;margin-top:-5px;cursor:pointer}
+.song-workshop .loop-axis #song-seek::-moz-range-track{height:6px;border:0;background:transparent}
+.song-workshop .loop-axis #song-seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#234f40;cursor:pointer}
+.song-workshop .mobile-keyboard-dock .dock-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
