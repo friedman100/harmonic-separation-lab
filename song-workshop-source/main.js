@@ -15,7 +15,7 @@ let partIndex=0,round,preview=null,visible=true,auditioning=false,token=0,record
 let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey))||{};}catch{}
 const $=id=>document.getElementById(id),part=()=>song.parts[partIndex];
 const voice=createInlineBassVoice({getRound:()=>round,isVisible:()=>visible,onMatched:()=>{save();paint();},onSelect:select});
-const dock=createMobileKeyboardDock({getActive:()=>round.active,isReady:()=>!round.completed});
+const dock=createMobileKeyboardDock({getActive:()=>round.active,isReady:()=>true});
 const player=createSongMediaPlayer({document,beforePlay:()=>{cancel();voice.playback(true);}});
 function fresh(p){return {targets:p.chords.map(c=>36+pc(c.root)),answer:p.chords.map(()=>null),qualities:p.chords.map(()=>null),active:0,bassResult:p.chords.map(()=>null),qualityResult:p.chords.map(()=>null),completed:false};}
 function valid(r,p){return r&&Array.isArray(r.answer)&&r.answer.length===p.chords.length&&r.answer.every(n=>n===null||Number.isInteger(n)&&n>=36&&n<=59)&&Array.isArray(r.qualities)&&r.qualities.length===p.chords.length&&r.qualities.every(q=>q===null||['major','minor'].includes(q))&&Number.isInteger(r.active)&&r.active>=0&&r.active<p.chords.length;}
