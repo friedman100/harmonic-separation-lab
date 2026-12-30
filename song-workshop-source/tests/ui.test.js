@@ -51,3 +51,13 @@ for(const mobile of [false,true])test(`clicking card surfaces selects that card 
  click(w,'[data-workshop-key="38"]');await flush();card(0).click();click(w,'[data-progression-slot="0"]');assert.match(d.querySelector('[data-progression-slot="0"]').textContent,/מי/);assert.match(d.querySelector('[data-progression-slot="1"]').textContent,/בחרו/);
  assert.equal(w.plays,0);w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
+
+test('physical keyboard auditions two octaves in Hebrew layout, Enter inserts after color focus, arrows navigate and Backspace deletes',async()=>{
+ const w=setup(),d=w.document;await flush();const press=(code,key,repeat=false)=>d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{code,key,repeat,bubbles:true,cancelable:true})),release=code=>d.dispatchEvent(new w.KeyboardEvent('keyup',{code,bubbles:true}));
+ assert.equal(d.querySelector('[data-workshop-key="36"] kbd').textContent,'Z');assert.equal(d.querySelector('[data-workshop-key="48"] kbd').textContent,'Q');
+ d.querySelector('[data-quality="0:minor"]').focus();press('KeyZ','ז');await flush();assert.equal(w.notes.at(-1),36);assert.equal(d.activeElement,d.body);const count=w.notes.length;press('KeyZ','ז',true);await flush();assert.equal(w.notes.length,count);release('KeyZ');press('Enter','Enter');assert.match(d.querySelector('[data-progression-slot="0"]').textContent,/דו/);
+ press('ArrowRight','ArrowRight');press('KeyS','ד');await flush();assert.equal(w.notes.at(-1),37);release('KeyS');press('Enter','Enter');assert.match(d.querySelector('[data-progression-slot="1"]').textContent,/♯/);press('Backspace','Backspace');assert.match(d.querySelector('[data-progression-slot="1"]').textContent,/בחרו/);press('Backspace','Backspace',true);assert.match(d.querySelector('#active-label').textContent,/1/);
+ press('KeyQ','ק');await flush();assert.equal(w.notes.at(-1),48);release('KeyQ');press('Enter','Enter');assert.match(d.querySelector('[data-progression-slot="0"]').textContent,/דו/);
+ const rate=d.querySelector('#song-rate');rate.focus();const before=w.notes.length;press('KeyZ','ז');await flush();assert.equal(w.notes.length,before);assert.equal(d.activeElement,rate);
+ w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
+});
