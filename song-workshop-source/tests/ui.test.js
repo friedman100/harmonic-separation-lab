@@ -61,3 +61,12 @@ test('physical keyboard auditions two octaves in Hebrew layout, Enter inserts af
  const rate=d.querySelector('#song-rate');rate.focus();const before=w.notes.length;press('KeyZ','ז');await flush();assert.equal(w.notes.length,before);assert.equal(d.activeElement,rate);
  w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
+
+test('the active bass slot shows the current audition note as an insert action, matching exercise five',async()=>{
+ const w=setup(),d=w.document;await flush();const slots=[...d.querySelectorAll('[data-progression-slot]')];
+ click(w,'[data-workshop-key="40"]');await flush();assert.match(slots[0].querySelector('small').textContent,/הכנס מי לכאן/);assert.equal(slots[0].classList.contains('ready-to-insert'),true);assert.equal(slots[1].querySelector('small'),null);
+ click(w,'[data-progression-slot="0"]');assert.equal(slots[0].querySelector('small'),null);assert.match(slots[0].textContent,/מי/);
+ click(w,'[data-workshop-key="43"]');await flush();assert.match(slots[0].querySelector('small').textContent,/סול/);assert.match(slots[0].querySelector('span').textContent,/מי/);click(w,'[data-progression-card="1"]');assert.equal(d.querySelectorAll('.ready-to-insert').length,0);
+ click(w,'[data-workshop-key="36"]');await flush();assert.equal(slots[0].querySelector('small'),null);assert.match(slots[1].querySelector('small').textContent,/הכנס דו לכאן/);click(w,'[data-progression-slot="1"]');assert.match(slots[1].textContent,/דו/);assert.match(slots[0].textContent,/מי/);assert.equal(d.querySelectorAll('.ready-to-insert').length,0);
+ w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
+});
