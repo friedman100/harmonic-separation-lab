@@ -9,7 +9,7 @@ import {computerMidi,isTypingTarget} from '../../ear-training-app/src/computer-k
 import {playBassPreview,playSongSequence,preparePiano,stop} from '../../ear-training-app/src/audio.js';
 import {createSongMediaPlayer,playerMarkup} from './player.js';
 import {createInlineBassVoice} from './voice.js';
-import {createMobileKeyboardDock} from '../../ear-training-app/src/progression-mobile-keyboard.js';
+import {createMobileKeyboardDock} from './keyboard-dock.js';
 const app=document.getElementById('app'),song=SONGS.find(s=>s.id==='shalom-hanoch-kacha-vekacha'),storeKey='harmonic-lab-song-workshop-v1';
 let partIndex=0,round,preview=null,visible=true,auditioning=false,token=0,recording=false;
 let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey))||{};}catch{}
