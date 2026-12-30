@@ -21,3 +21,13 @@ test('A/B handles drag on the timeline, clamp without crossing, support arrow ke
  click(w,'[data-part="1"]');await flush();assert.equal(value(a),87);assert.equal(value(b),137);assert.equal(toggle.checked,false);assert.equal(w.plays,1);
  w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
+
+test('YouTube slowdown choices refresh when they become available after startup and clear the stale hint',async()=>{
+ const w=setup();await flush();const yt=w.instances[0],select=w.document.querySelector('#song-rate'),status=w.document.querySelector('#song-youtube-status');
+ yt.getAvailablePlaybackRates=()=>[1];for(const f of w.intervals)f();assert.equal(select.querySelector('[value="0.5"]').disabled,true);assert.match(status.textContent,/הפעילו/);
+ click(w,'#song-play');await flush();assert.match(status.textContent,/כרגע/);
+ yt.getAvailablePlaybackRates=()=>[1,.75,.5];for(const f of w.intervals)f();assert.equal(select.querySelector('[value="0.5"]').disabled,false);assert.equal(select.querySelector('[value="0.75"]').disabled,false);assert.equal(status.textContent,'');
+ select.value='0.75';select.dispatchEvent(new w.Event('change'));assert.equal(yt.rate,.75);assert.equal(select.value,'0.75');
+ yt.options.events.onError({data:101});assert.match(status.textContent,/הטמעה/);for(const f of w.intervals)f();assert.match(status.textContent,/הטמעה/);
+ w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
+});
