@@ -1,0 +1,81 @@
+.lab-banner{max-width:1152px;margin:12px auto;padding:10px 16px;background:#edf3e6;border:1px solid #d4dfcb;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;gap:12px}.parts{display:flex;gap:10px;margin:16px 0}.parts button[aria-pressed=true]{background:#234f40;color:white}.part-title{font-size:28px;margin:16px 0}.song-workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start;direction:rtl}.recording-column{position:sticky;top:12px;min-width:0}.song-workshop .chord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.song-workshop .workspace{min-width:0;margin:0}.song-workshop .song-player{padding:14px}.song-workshop .song-youtube{min-height:200px}.song-workshop .song-loop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.song-workshop .song-loop input{width:100%;min-width:0}.song-workshop .song-loop label{min-width:0}.song-workshop .singing-help{font-size:12px;margin:12px 0}.song-workshop .singing-help summary{cursor:pointer;color:#31573f}.song-workshop .inline-voice{min-height:210px}.song-workshop .voice-required{opacity:1}.song-workshop [aria-pressed=true]{font-weight:700}.song-workshop .quality-buttons [aria-pressed=true]{background:#e4efda;border-color:#89ac67}.song-workshop .hint{font-size:12px;color:#65795c}.song-workshop .card-check{width:100%}.song-workshop .check-dock{z-index:30}.song-workshop .song-player-top{flex-wrap:wrap}
+@media(max-width:760px){.lab-banner{margin:10px 16px;flex-wrap:wrap}.song-workspace{display:block}.recording-column{position:static;margin-bottom:14px}.part-title{font-size:23px}.song-workshop .chord-grid{gap:10px}.song-workshop .song-youtube{min-height:200px}.song-workshop .inline-voice{min-height:180px}.song-workshop .song-loop{grid-template-columns:repeat(2,minmax(0,1fr))}.song-workshop .mobile-keyboard-dock .keyboard-panel h2,.song-workshop .mobile-keyboard-dock .hint{display:none}.song-workshop #preview-status{font-size:12px;min-height:32px;margin:0}}
+
+/* Keep piano and checking within reach on desktop as well as phones. */
+.song-workshop{padding-bottom:calc(var(--mobile-keyboard-dock-height,260px) + 30px)}
+@media(min-width:761px){
+ .song-workshop .check-dock.mobile-keyboard-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:10px 16px;max-height:48vh;overflow-y:auto}
+ .song-workshop .mobile-keyboard-dock .dock-context{grid-column:1;grid-row:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+ .song-workshop .mobile-keyboard-dock #feedback:empty{display:none}
+ .song-workshop .mobile-keyboard-dock .keyboard-toggle{min-height:36px;padding:6px 10px;font-size:12px}
+ .song-workshop .mobile-keyboard-dock .dock-actions{grid-column:2;grid-row:1;gap:7px}
+ .song-workshop .mobile-keyboard-dock .dock-actions button{min-height:38px;padding:7px 10px;font-size:12px}
+ .song-workshop .mobile-keyboard-dock .keyboard-panel{grid-column:1/-1;grid-row:2;width:100%;min-width:0;border:0;border-radius:0;box-shadow:none;padding:0;background:transparent}
+ .song-workshop .mobile-keyboard-dock .keyboard-panel h2,.song-workshop .mobile-keyboard-dock .keyboard-panel .hint,.song-workshop .mobile-keyboard-dock .bass-keyboard-hint{display:none}
+ .song-workshop .mobile-keyboard-dock #preview-status{min-height:20px;font-size:12px;margin:0 0 4px}
+ .song-workshop .mobile-keyboard-dock .bass-keyboard-scroll{margin:0;padding:0 2px 3px}
+ .song-workshop .mobile-keyboard-dock .bass-keyboard{height:100px}
+ .song-workshop .mobile-keyboard-dock .bass-key.white{height:96px}
+ .song-workshop .mobile-keyboard-dock .bass-key.black{height:62px}
+}
+.song-workshop .song-seek{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;direction:ltr}
+.song-workshop .song-seek>button{padding:8px 5px;font-size:11px;min-width:40px}
+.loop-timeline{height:110px;min-width:0;padding:0 25px;touch-action:pan-y}
+.loop-axis{position:relative;width:100%;height:110px}
+.loop-rail,.loop-region{position:absolute;top:52px;height:6px;border-radius:6px;pointer-events:none}
+.loop-rail{left:0;right:0;background:#e1e6dd}
+.loop-region{background:#b3c699;z-index:1}
+.loop-timeline.enabled .loop-region{background:#68944b;box-shadow:0 0 0 2px #68944b22}
+.song-workshop .loop-axis #song-seek{position:absolute;left:-8px;top:41px;width:calc(100% + 16px);height:28px;margin:0;z-index:2;accent-color:#234f40;background:transparent}
+.song-workshop .loop-axis #song-seek::-webkit-slider-runnable-track{background:transparent}
+.song-workshop .loop-axis #song-seek::-moz-range-track{background:transparent}
+.song-workshop .loop-axis .loop-handle{position:absolute;transform:translateX(-50%);width:50px;min-height:44px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#f0f5e9;border:1px solid #89a56c;border-radius:9px;font-size:12px;line-height:15px;touch-action:none;user-select:none;z-index:3;cursor:ew-resize}
+.loop-handle strong{font-size:16px;color:#234f40}.loop-handle span{font-variant-numeric:tabular-nums}
+.loop-a{top:0}.loop-b{bottom:0}.loop-handle::after{content:"";position:absolute;left:50%;width:2px;height:11px;background:#789a5e;pointer-events:none}.loop-a::after{top:100%}.loop-b::after{bottom:100%}
+.song-workshop .song-loop .loop-precision{grid-column:1/-1;font-size:12px}.loop-precision summary{cursor:pointer}.song-workshop .loop-precision label{display:inline-flex;width:48%;flex-direction:column;padding:6px}.song-workshop .song-loop-toggle{grid-column:1/-1}
+/* A compact player: one primary play/pause, speed and direct A/B selection. */
+.song-workshop .song-player-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:10px}
+.song-workshop .song-player-top #song-play{flex:1;min-width:0;background:#234f40;color:white;font-weight:700}
+.song-workshop .song-player-top label{flex-basis:auto;flex-shrink:0;font-size:12px;gap:5px}
+.song-workshop .song-player-top select{padding:8px 5px}
+.song-workshop #song-youtube-status:empty{display:none}
+.song-workshop #song-youtube-status{font-size:12px;margin:8px 0}
+.song-workshop .song-loop.simple-loop{display:block;border:0;padding:0;margin:10px 0 0}
+.song-workshop .simple-loop .song-loop-toggle{display:flex;justify-content:center;flex-wrap:wrap;flex-direction:row;padding:0;gap:5px}
+.song-workshop .loop-b{top:0;bottom:auto}.song-workshop .loop-b::after{top:100%;bottom:auto}
+.song-workshop .close-points .loop-b{top:auto;bottom:0}.song-workshop .close-points .loop-b::after{top:auto;bottom:100%}
+.song-workshop .loop-axis #song-seek{appearance:none;-webkit-appearance:none;border:0;outline-offset:4px}
+.song-workshop .loop-axis #song-seek::-webkit-slider-runnable-track{height:6px;border:0;background:transparent}
+.song-workshop .loop-axis #song-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:0;border-radius:50%;background:#234f40;margin-top:-5px;cursor:pointer}
+.song-workshop .loop-axis #song-seek::-moz-range-track{height:6px;border:0;background:transparent}
+.song-workshop .loop-axis #song-seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#234f40;cursor:pointer}
+.song-workshop .mobile-keyboard-dock .dock-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.song-workshop .song-player-top{justify-content:flex-end}
+.song-workshop .loop-mark-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px;direction:ltr}
+.song-workshop .loop-mark-buttons button{font-size:13px;padding:10px 5px;min-height:44px;white-space:nowrap}
+.song-workshop .chord-card{cursor:pointer}
+.song-workshop .chord-card:hover:not(.active){border-color:#a4bb8c;background:#fcfdf9}
+.song-workshop .card-select{display:block;width:100%;min-height:44px;text-align:right}
+.song-workshop .loop-mark-buttons{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center}
+.song-workshop .loop-mark-buttons .loop-play{width:44px;height:44px;padding:0;font-size:20px;line-height:1;background:#234f40;color:white;border-color:#234f40;border-radius:50%;display:grid;place-items:center}
+.song-workshop .loop-mark-buttons .loop-play:hover:not(:disabled){background:#35614c}
+.song-workshop .timing-pending{font-size:12px;background:#f4f2e7;border-radius:10px;padding:10px;margin-bottom:12px}
+.song-workshop .chord-phrases{display:flex;flex-direction:column;gap:14px}
+.song-workshop .phrase-row{background:#fff;border:1px solid #d6e1ce;border-radius:14px;padding:12px;min-width:0}
+.song-workshop .phrase-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.song-workshop .phrase-heading [data-row-status]{font-size:11px;color:#58764a;flex:1}
+.song-workshop .phrase-title{font-size:15px;font-weight:700;padding:7px 10px}
+.song-workshop .phrase-title[aria-expanded=true]{background:#edf3e6;border-color:#8eaa72}
+.song-workshop .phrase-check{font-size:12px;padding:7px 10px;min-height:38px}
+.song-workshop .phrase-overview{display:flex;gap:6px;flex-wrap:wrap}
+.song-workshop .phrase-overview button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:43px;min-height:48px;font-size:11px;padding:5px 7px}
+.song-workshop .phrase-overview button small{font-size:10px;min-height:12px;direction:ltr}
+.song-workshop .phrase-overview .active{border-color:#7d9d60;box-shadow:0 0 0 2px #e0eacd}
+.song-workshop .phrase-overview .correct{background:#e5f1dc}.song-workshop .phrase-overview .wrong{background:#fae8e3}
+.song-workshop .phrase-editor{margin-top:14px}.song-workshop .phrase-editor[hidden]{display:none!important}
+.song-workshop .phrase-editor .chord-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.song-workshop .phrase-editor .chord-card{padding:12px}
+.song-workshop .phrase-editor .inline-voice{min-height:180px}
+@media(max-width:1000px){.song-workshop .phrase-editor .chord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.song-workshop .phrase-row{padding:10px}.song-workshop .phrase-overview{gap:5px}.song-workshop .phrase-overview button{min-width:36px}.song-workshop .phrase-heading{gap:5px}}
+.song-workshop .phrase-play{font-size:11px;min-height:38px;padding:7px 8px}.solution-row{display:block;margin:8px 0;direction:ltr}

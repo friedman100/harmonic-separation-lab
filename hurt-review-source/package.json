@@ -1,0 +1,1 @@
+{"name":"hurt-phrases-review","private":true,"type":"module","scripts":{"build":"vite build && node publish-build.mjs","test":"node tests/ui.test.js"}}
