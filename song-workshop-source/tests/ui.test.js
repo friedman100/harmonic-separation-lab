@@ -32,8 +32,8 @@ test('YouTube slowdown choices refresh when they become available after startup 
  w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
 
-test('YouTube is the only playback control; A then B mark the current positions and activate the loop',async()=>{
- const w=setup(),d=w.document;await flush();assert.equal(d.querySelector('#song-play'),null);assert.equal(d.querySelector('#song-stop'),null);assert.equal(d.querySelector('.loop-mark-buttons').dir,'ltr');
+test('A then B mark the current positions and activate the loop',async()=>{
+ const w=setup(),d=w.document;await flush();assert.equal(d.querySelectorAll('#song-play').length,1);assert.equal(d.querySelector('#song-stop'),null);assert.equal(d.querySelector('.loop-mark-buttons').dir,'ltr');
  w.instances[0].playVideo();w.instances[0].time=20;for(const f of w.intervals)f();click(w,'#song-mark-start');assert.equal(Number(d.querySelector('#song-loop-a').getAttribute('aria-valuenow')),20);assert.equal(d.querySelector('#song-loop-enabled').checked,false);
  w.instances[0].time=32;for(const f of w.intervals)f();click(w,'#song-mark-end');assert.equal(Number(d.querySelector('#song-loop-b').getAttribute('aria-valuenow')),32);assert.equal(d.querySelector('#song-loop-enabled').checked,true);assert.equal(w.instances[0].time,20);assert.equal(w.plays,1);
  d.querySelector('#song-loop-b').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',shiftKey:true,bubbles:true}));assert.equal(Number(d.querySelector('#song-loop-b').getAttribute('aria-valuenow')),33);
@@ -68,5 +68,13 @@ test('the active bass slot shows the current audition note as an insert action, 
  click(w,'[data-progression-slot="0"]');assert.equal(slots[0].querySelector('small'),null);assert.match(slots[0].textContent,/מי/);
  click(w,'[data-workshop-key="43"]');await flush();assert.match(slots[0].querySelector('small').textContent,/סול/);assert.match(slots[0].querySelector('span').textContent,/מי/);click(w,'[data-progression-card="1"]');assert.equal(d.querySelectorAll('.ready-to-insert').length,0);
  click(w,'[data-workshop-key="36"]');await flush();assert.equal(slots[0].querySelector('small'),null);assert.match(slots[1].querySelector('small').textContent,/הכנס דו לכאן/);click(w,'[data-progression-slot="1"]');assert.match(slots[1].textContent,/דו/);assert.match(slots[0].textContent,/מי/);assert.equal(d.querySelectorAll('.ready-to-insert').length,0);
+ w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
+});
+
+test('compact loop play button follows native YouTube play and pause, stops in place and stays single after part changes',async()=>{
+ const w=setup(),d=w.document;await flush();const button=d.querySelector('#song-play');assert.equal(button.textContent,'▶');assert.equal(button.disabled,false);click(w,'#song-play');await flush();assert.equal(w.plays,1);assert.equal(button.textContent,'■');assert.equal(button.getAttribute('aria-label'),'עצירה');
+ w.instances[0].time=19;for(const f of w.intervals)f();click(w,'#song-play');assert.equal(button.textContent,'▶');assert.equal(w.instances[0].time,19);assert.equal(w.plays,1);
+ w.instances[0].playVideo();await flush();assert.equal(button.textContent,'■');w.instances[0].pauseVideo();assert.equal(button.textContent,'▶');
+ click(w,'[data-part="1"]');await flush();assert.equal(d.querySelector('#song-play'),button);click(w,'#song-play');await flush();assert.equal(w.plays,3);assert.equal(button.textContent,'■');assert.equal(d.querySelectorAll('#song-play').length,1);
  w.dispatchEvent(new w.Event('pagehide'));await w.happyDOM.close();
 });
