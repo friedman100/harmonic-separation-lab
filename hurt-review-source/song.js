@@ -31,7 +31,15 @@ song.parts[1].rows.forEach(row=>{row.durations=row.chords.map(()=>1);});
 
 // Continuous-chart trial: only the intro and the two supplied sections. No lyrics.
 const introChords=['Am','C','D','Am','C','D'].map(chord);
-const sourceSections=[{id:'intro',name:'פתיח',rows:[{name:'שורה 1',chords:introChords,durations:[1,.5,.5,1,.5,.5]}]},...song.parts.map((p,i)=>({...p,name:i===0?'בית ראשון':'פזמון ראשון'}))];
+const suppliedSections=[{id:'intro',name:'פתיח',rows:[{name:'שורה 1',chords:introChords,durations:[1,.5,.5,1,.5,.5]}]},...song.parts.map((p,i)=>({...p,name:i===0?'בית ראשון':'פזמון ראשון'}))];
+export const BARS_PER_ROW=4;
+function reflowBars(section){
+ const events=section.rows.flatMap(row=>row.chords.map((chord,i)=>({chord,duration:row.durations[i]}))),rows=[];let current=[],length=0;
+ const flush=()=>{if(!current.length)return;rows.push({name:`שורה ${rows.length+1}`,chords:current.map(e=>e.chord),durations:current.map(e=>e.duration)});current=[];length=0;};
+ for(const event of events){current.push(event);length+=event.duration;if(length===BARS_PER_ROW)flush();}
+ flush();return {...section,rows};
+}
+const sourceSections=suppliedSections.map(reflowBars);
 let chartIndex=0,chartRow=0;
 export const chartSections=sourceSections.map(section=>{const start=chartIndex,startRow=chartRow;chartIndex+=section.rows.reduce((n,r)=>n+r.chords.length,0);chartRow+=section.rows.length;return {id:section.id,name:section.name,start,end:chartIndex,startRow,endRow:chartRow};});
 const chartRows=sourceSections.flatMap(section=>section.rows.map((row,i)=>({...row,sectionId:section.id,sectionName:section.name,sectionRow:i+1,firstInSection:i===0})));
