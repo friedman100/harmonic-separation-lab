@@ -126,3 +126,10 @@
 .chart-study .row-note p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 12px;line-height:1.5;color:#315a48;text-align:start}
 
 .chart-study .row-note textarea,.chart-study .row-note p{direction:ltr;text-align:left}
+.chart-study .row-note-edit{min-height:44px;padding:8px 12px;font-size:14px;margin:4px 0}
+.chart-study .row-note-save-status{display:block;color:#73836a;margin:4px 0 10px}
+@media(max-width:760px){
+ .chart-study .row-note textarea{font-size:16px;line-height:1.5;min-height:96px;overflow-y:hidden;resize:none;scroll-margin-top:16px}
+ .chart-study:has(.row-note textarea:focus) .check-dock{display:none}
+ .chart-study .row-note-edit{touch-action:manipulation}
+}
