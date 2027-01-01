@@ -109,3 +109,6 @@
  .chart-study .single-chord-editor .singing-help{font-size:10px}.chart-study .single-chord-editor .quality-buttons button{padding:6px 3px;font-size:13px}.chart-study .single-chord-editor .bass-slot{min-height:44px;padding:7px 4px;font-size:13px}
  .chart-study .mobile-keyboard-dock .bass-keyboard{height:82px}.chart-study .mobile-keyboard-dock .bass-key.white{height:78px}.chart-study .mobile-keyboard-dock .bass-key.black{height:50px}
 }
+.chart-study [data-screen][hidden],.chart-study .chart-section-heading[hidden]{display:none!important}
+.chart-study .section-page-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0;padding:12px 0;border-top:1px solid #d6e2cb}
+.chart-study .section-page-nav button{font-size:13px;min-height:42px}.chart-study #screen-count{font-size:12px;color:#7b8d71;white-space:nowrap}
