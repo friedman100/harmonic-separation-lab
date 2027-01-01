@@ -28,3 +28,13 @@ export function barsForRow(part,rowIndex){
 }
 // User-supplied chorus timing: every chord occupies one whole bar.
 song.parts[1].rows.forEach(row=>{row.durations=row.chords.map(()=>1);});
+
+// Continuous-chart trial: only the intro and the two supplied sections. No lyrics.
+const introChords=['Am','C','D','Am','C','D'].map(chord);
+const sourceSections=[{id:'intro',name:'פתיח',rows:[{name:'שורה 1',chords:introChords,durations:[1,.5,.5,1,.5,.5]}]},...song.parts.map((p,i)=>({...p,name:i===0?'בית ראשון':'פזמון ראשון'}))];
+let chartIndex=0,chartRow=0;
+export const chartSections=sourceSections.map(section=>{const start=chartIndex,startRow=chartRow;chartIndex+=section.rows.reduce((n,r)=>n+r.chords.length,0);chartRow+=section.rows.length;return {id:section.id,name:section.name,start,end:chartIndex,startRow,endRow:chartRow};});
+const chartRows=sourceSections.flatMap(section=>section.rows.map((row,i)=>({...row,sectionId:section.id,sectionName:section.name,sectionRow:i+1,firstInSection:i===0})));
+export const chartSong={...song,id:'johnny-cash-hurt-continuous-chart',parts:[{id:'intro-verse-chorus',name:'פתיח, בית ראשון ופזמון ראשון',untimed:true,start:null,end:null,rows:chartRows,chords:chartRows.flatMap(row=>row.chords)}]};
+export const chartSectionIndices=id=>{const section=chartSections.find(s=>s.id===id);return section?Array.from({length:section.end-section.start},(_,i)=>section.start+i):[];};
+export const chartSectionForIndex=index=>chartSections.find(s=>index>=s.start&&index<s.end);

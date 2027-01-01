@@ -93,3 +93,19 @@
 .song-workshop .musical-bar [data-outline]{min-width:0;width:100%;position:relative;padding:4px 2px;min-height:50px}
 .song-workshop .musical-bar .whole-bar-chord{grid-column:1/-1}.song-workshop .duration-chip{font-size:9px;color:#849476;line-height:9px}
 @media(max-width:760px){.song-workshop .musical-bar{flex-basis:96px;min-width:85px}}
+.chart-study .chart-section-heading{display:flex;align-items:center;gap:10px;padding:12px 0 8px;border-bottom:2px solid #b9caaa;margin-top:8px;direction:rtl}
+.chart-study .chart-section-heading h2{flex:1;font-size:20px;margin:0}.chart-study .chart-section-heading span{font-size:12px;color:#7d8e73}.chart-study .chart-section-heading button{font-size:11px;min-height:34px;padding:6px 9px}
+.chart-study .section-complete{border-color:#70985d}.chart-study .section-complete h2{color:#467b39}
+.chart-study .single-chord-editor{margin:0;padding:10px;gap:6px 12px}.chart-study .single-chord-editor .card-heading{display:none}.chart-study .single-chord-editor .card-playback{padding-top:4px;grid-template-columns:1fr}
+.chart-study .single-chord-editor .bass-row label,.chart-study .single-chord-editor .quality-row label{margin-bottom:4px}.chart-study .single-chord-editor .field-result{min-height:16px;padding-top:2px}
+@media(min-width:761px){
+ .chart-study .check-dock.mobile-keyboard-dock{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:8px 14px}
+ .chart-study .mobile-keyboard-dock .single-chord-editor{grid-column:1;grid-row:2;min-width:0}
+ .chart-study .mobile-keyboard-dock .keyboard-panel{grid-column:2;grid-row:2;align-self:center;min-width:0}
+ .chart-study .mobile-keyboard-dock .dock-context{grid-column:1;grid-row:1}.chart-study .mobile-keyboard-dock .dock-actions{grid-column:2;grid-row:1;justify-content:flex-end}
+}
+@media(max-width:760px){
+ .chart-study .mobile-keyboard-dock .single-chord-editor{order:1;padding:8px;gap:6px 10px}.chart-study .mobile-keyboard-dock .keyboard-panel{order:2}.chart-study .mobile-keyboard-dock .dock-actions{order:3}
+ .chart-study .single-chord-editor .singing-help{font-size:10px}.chart-study .single-chord-editor .quality-buttons button{padding:6px 3px;font-size:13px}.chart-study .single-chord-editor .bass-slot{min-height:44px;padding:7px 4px;font-size:13px}
+ .chart-study .mobile-keyboard-dock .bass-keyboard{height:82px}.chart-study .mobile-keyboard-dock .bass-key.white{height:78px}.chart-study .mobile-keyboard-dock .bass-key.black{height:50px}
+}
